@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jarvis settings</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<style>
+  body { margin: 0; padding: 24px 28px; background: #05080d; color: #cfe; font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; }
+  h1 { color: #3df5ff; font-size: 15px; letter-spacing: .4em; margin: 0 0 18px; text-shadow: 0 0 10px #3df5ff; }
+  label { display: block; margin: 16px 0 6px; color: #3df5ff; font-size: 12px; letter-spacing: .12em; }
+  input[type=text], input[type=password] { width: 100%; box-sizing: border-box; background: #0a141d; color: #e8ffff; border: 1px solid #1b4b57; padding: 9px 10px; font: inherit; }
+  input:focus { outline: 1px solid #3df5ff; }
+  .check { display: flex; gap: 10px; align-items: center; margin-top: 14px; color: #cfe; letter-spacing: 0; font-size: 14px; }
+  .hint { font-size: 12px; opacity: .7; margin-top: 6px; }
+  .ok { color: #5df58a; } .warn { color: #ffd166; }
+  button { margin-top: 22px; background: #0b2530; color: #3df5ff; border: 1px solid #1b6b7a; padding: 9px 18px; font: inherit; cursor: pointer; }
+  button:hover { background: #12425a; }
+  #saved { margin-left: 12px; color: #5df58a; opacity: 0; transition: opacity .3s; }
+  code { color: #b9fbff; }
+  h2 { color: #3df5ff; font-size: 12px; letter-spacing: .4em; margin: 30px 0 0; padding-top: 16px; border-top: 1px solid #1b4b57; }
+  select { width: 100%; background: #0a141d; color: #e8ffff; border: 1px solid #1b4b57; padding: 8px; font: inherit; }
+</style>
+</head>
+<body>
+<h1>J.A.R.V.I.S · SETTINGS</h1>
+
+<label for="key">CLAUDE API KEY</label>
+<input id="key" type="password" placeholder="sk-ant-…  (leave blank to keep the current one)" autocomplete="off">
+<div id="keyStatus" class="hint"></div>
+<div class="hint">Or skip this and sign in once from a terminal with <code>ant auth login</code>. Jarvis picks that up automatically.</div>
+<label class="check"><input id="clearKey" type="checkbox"> Remove the saved key</label>
+
+<label for="model">CLAUDE MODEL</label>
+<input id="model" type="text" list="models">
+<datalist id="models"><option value="claude-opus-5-6"><option value="claude-sonnet-5-6"><option value="claude-haiku-5-5"></datalist>
+<div class="hint">Opus is the smartest. Haiku answers fastest and costs least.</div>
+
+<label class="check"><input id="speak" type="checkbox"> Speak replies out loud</label>
+<label class="check"><input id="cam" type="checkbox"> Show the camera preview</label>
+<label class="check"><input id="wake" type="checkbox"> Listen for "Jarvis" (hands-free)</label>
+<div class="hint">The microphone stays on. Speech is checked on this computer, and anything not starting with "Jarvis" is thrown away. Uses some CPU.</div>
+
+<h2>CONNECTIONS</h2>
+<label for="calendar">CALENDAR</label>
+<select id="calendar"><option value="google">Google Calendar (opens in your browser)</option><option value="app">My calendar app (Apple Calendar, Outlook…)</option></select>
+<label for="email">EMAIL DRAFTS</label>
+<select id="email"><option value="default">My mail app</option><option value="gmail">Gmail (opens in your browser)</option></select>
+<div class="hint">Jarvis opens a filled-in event or draft. You confirm or send it yourself.</div>
+<label for="notionToken">NOTION</label>
+<input id="notionToken" type="password" placeholder="Integration secret (ntn_…)  (blank keeps the current one)" autocomplete="off">
+<input id="notionPage" type="text" placeholder="Link of the Notion page to put things under" style="margin-top:8px">
+<div id="notionStatus" class="hint"></div>
+<div class="hint">Make one at notion.so/my-integrations, then in Notion open that page → ••• → Connections → add it.</div>
+<label class="check"><input id="clearNotion" type="checkbox"> Disconnect Notion</label>
+
+<h2>HANDWRITING</h2>
+<div id="inkStatus" class="hint"></div>
+<label class="check"><input id="clearInk" type="checkbox"> Forget my handwriting samples</label>
+
+<button id="save">Save</button><span id="saved">Saved ✓</span>
+<div class="hint" style="margin-top:22px">Notes, reminders and the apps list live in:<br><code id="dir"></code></div>
+<script src="settings.js"></script>
+</body>
+</html>

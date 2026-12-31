@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jarvis HUD</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; connect-src 'self'; worker-src 'self' blob:">
+<link rel="stylesheet" href="hud.css">
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<!-- top left: system readout -->
+<section id="sys" class="panel">
+  <div class="title">J.A.R.V.I.S<span class="blink">_</span></div>
+  <div id="clock" class="big"></div>
+  <div class="rows">
+    <div><b>CAMERA</b><span id="s-cam">starting…</span></div>
+    <div><b>HAND</b><span id="s-hand">—</span></div>
+    <div><b>VOICE</b><span id="s-voice">loading…</span></div>
+    <div><b>BRAIN</b><span id="s-brain">…</span></div>
+    <div><b>INK</b><span id="s-ink">…</span></div>
+  </div>
+  <div id="legend">
+    <div><i>☝</i>point to write</div>
+    <div><i>✋</i>hold palm: talk / send writing</div>
+    <div><i>✌</i>hold two fingers: clear</div>
+    <div><i>🤏</i>pinch a card to move it, fling right to archive</div>
+  </div>
+</section>
+
+<!-- bottom left: camera, so you can see your hand is in frame -->
+<div id="cam" class="ring-wrap"><video id="video" playsinline muted></video><svg viewBox="0 0 200 200"><circle class="r1" cx="100" cy="100" r="96"/><circle class="r2" cx="100" cy="100" r="88"/></svg></div>
+
+<!-- bottom center: the arc-reactor orb and captions -->
+<div id="core" class="idle">
+  <div id="captions">
+    <div id="you"></div>
+    <div id="reply"></div>
+  </div>
+  <div id="orb">
+    <svg viewBox="0 0 200 200">
+      <circle class="halo" cx="100" cy="100" r="92"/>
+      <circle class="ring ring-a" cx="100" cy="100" r="84"/>
+      <circle class="ring ring-b" cx="100" cy="100" r="72"/>
+      <circle class="ring ring-c" cx="100" cy="100" r="60"/>
+      <g class="spokes"><path d="M100 52 L100 70"/><path d="M58.4 124 L74 115"/><path d="M141.6 124 L126 115"/></g>
+      <circle class="core" cx="100" cy="100" r="34"/>
+    </svg>
+    <div id="state">STANDBY</div>
+  </div>
+</div>
+
+<div id="cards"></div>
+
+<div id="alert" hidden><div class="alert-kicker">REMINDER</div><div id="alert-text"></div><div class="alert-hint">✌ hold two fingers or click to dismiss</div></div>
+
+<div id="train" hidden><small>WRITE THIS IN THE AIR</small><span id="train-word"></span><em id="train-step"></em></div>
+  <button id="gear" title="Settings">⚙</button>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

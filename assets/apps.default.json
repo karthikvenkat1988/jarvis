@@ -1,0 +1,33 @@
+{
+  "_help": "Only apps listed here can be opened/closed. Key = what you write in the air. mac: the app's name as in /Applications. windows/linux: 'open' = command to launch, 'process' = process name to close.",
+  "chrome": {
+    "mac": "Google Chrome",
+    "windows": {"open": "chrome", "process": "chrome.exe"},
+    "linux": {"open": "google-chrome", "process": "chrome"}
+  },
+  "spotify": {
+    "mac": "Spotify",
+    "windows": {"open": "spotify:", "process": "Spotify.exe"},
+    "linux": {"open": "spotify", "process": "spotify"}
+  },
+  "notepad": {
+    "mac": "TextEdit",
+    "windows": {"open": "notepad", "process": "notepad.exe"},
+    "linux": {"open": "gedit", "process": "gedit"}
+  },
+  "calculator": {
+    "mac": "Calculator",
+    "windows": {"open": "calc", "process": "CalculatorApp.exe"},
+    "linux": {"open": "gnome-calculator", "process": "gnome-calculator"}
+  },
+  "vscode": {
+    "mac": "Visual Studio Code",
+    "windows": {"open": "code", "process": "Code.exe"},
+    "linux": {"open": "code", "process": "code"}
+  },
+  "slack": {
+    "mac": "Slack",
+    "windows": {"open": "slack:", "process": "slack.exe"},
+    "linux": {"open": "slack", "process": "slack"}
+  }
+}

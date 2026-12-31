@@ -1,0 +1,110 @@
+{
+  "name": "jarvis",
+  "version": "0.2.0",
+  "description": "Jarvis: a holographic desktop assistant you control with hand gestures and your voice",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/unit.cjs",
+    "test:e2e": "xvfb-run -a node test/e2e.cjs",
+    "test:e2e2": "xvfb-run -a node test/e2e-stage2.cjs",
+    "dist": "electron-builder --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@huggingface/transformers": "^4.4.0",
+    "@mediapipe/tasks-vision": "^1.5.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Jarvis",
+  "build": {
+    "appId": "app.jarvis.hud",
+    "productName": "Jarvis",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "renderer/**",
+      "assets/**",
+      "package.json",
+      "!node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_cuda.so",
+      "!node_modules/onnxruntime-node/bin/napi-v6/linux/x64/libonnxruntime_providers_tensorrt.so",
+      "!**/node_modules/**/{test,tests,docs,example,examples}/**",
+      "!**/*.{md,map,ts}",
+      "!node_modules/onnxruntime-web/**",
+      "!node_modules/@mediapipe/tasks-vision/wasm/{mask_tracker*,*_module_internal*}",
+      "!node_modules/@mediapipe/tasks-vision/*.map"
+    ],
+    "asarUnpack": [
+      "node_modules/onnxruntime-node/**",
+      "node_modules/onnxruntime-common/**",
+      "node_modules/sharp/**",
+      "node_modules/@img/**"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.png",
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v6/{linux,win32}/**"
+      ],
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSCameraUsageDescription": "Jarvis watches your hand for gestures and air writing. The video never leaves your Mac.",
+        "NSMicrophoneUsageDescription": "Jarvis listens when you talk to it. Speech is recognized on your Mac."
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.png",
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v6/{linux,darwin}/**",
+        "!node_modules/onnxruntime-node/bin/napi-v6/win32/arm64/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "shortcutName": "Jarvis"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "category": "Utility",
+      "icon": "assets/icon.png",
+      "maintainer": "Jarvis",
+      "files": [
+        "!node_modules/onnxruntime-node/bin/napi-v6/{darwin,win32}/**",
+        "!node_modules/onnxruntime-node/bin/napi-v6/linux/arm64/**"
+      ]
+    }
+  }
+}
